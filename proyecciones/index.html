@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es-DO">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f2f3ed">
+    <title>Proyecciones financieras</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./panel.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <header><div class="shell header-inner"><span class="brand"><span aria-hidden="true">↗</span> Proyecciones</span>
+      <nav aria-label="Secciones"><a href="../">Simulador</a><a href="#costos">Costos</a><a href="#supuestos">Supuestos</a><a href="#resultados">Resultados</a></nav>
+    </div></header>
+    <main class="shell" id="contenido">
+      <section class="intro">
+        <div><p class="kicker">PLANIFICACIÓN FINANCIERA · RD$</p><h1>Proyecciones del negocio</h1>
+          <p>Estima tu base de clientes, el punto de equilibrio y el capital que necesitas para operar.</p></div>
+        <div class="library">
+          <label for="guardadas">Proyecciones guardadas</label>
+          <div class="controls"><select id="guardadas"><option value="">Selecciona una proyección</option></select><button id="cargar" type="button" class="secondary" disabled>Abrir</button></div>
+        </div>
+      </section>
+      <section id="resumen" aria-label="Resumen de la proyección"></section>
+      <div class="workspace">
+        <section class="panel" id="costos" aria-labelledby="costos-titulo">
+          <h2 id="costos-titulo">Costos fijos mensuales</h2>
+          <p class="hint">Registra cada costo y el período en que aplica. Deja el mes final vacío para repetirlo durante toda la proyección.</p>
+          <form id="gasto">
+            <div class="cost-fields">
+              <label>Concepto<input name="name" required maxlength="65" placeholder="Ej. Sueldos"></label>
+              <label>Monto mensual en RD$<input name="amount" type="number" required min=".01" max="10000000" step=".01"></label>
+              <label>Desde el mes<input name="start" type="number" required min="1" max="36" value="1"></label>
+              <label>Hasta el mes <small>(opcional)</small><input name="end" type="number" min="1" max="36" placeholder="Sin límite"></label>
+            </div>
+            <div class="controls"><button id="gasto-submit" type="submit">Agregar costo</button><button class="secondary" id="gasto-cancelar" type="button" hidden>Cancelar edición</button></div>
+            <p class="error" id="gasto-error" role="alert"></p>
+          </form>
+          <div id="lista-costos"></div>
+        </section>
+        <section class="panel" id="supuestos" aria-labelledby="supuestos-titulo">
+          <h2 id="supuestos-titulo">Configurar proyección</h2>
+          <form id="plan">
+            <div class="plan-fields">
+              <label>Nombre de la proyección<input name="name" maxlength="65" required></label>
+              <label>Horizonte en meses<input type="number" name="horizon" min="1" max="36" required></label>
+              <label>Usuarios activos al inicio<input type="number" name="initialActive" min="0" max="1000000" required></label>
+              <label>Meta de utilidad mensual en RD$<input type="number" name="target" min="0" max="10000000" step=".01" required></label>
+            </div>
+            <p class="hint">Con una meta de utilidad de 0 calculas el volumen necesario para cubrir los gastos.</p>
+            <div class="scroll" id="variables" tabindex="0" role="region" aria-label="Supuestos de los tres escenarios"></div>
+            <p class="error" id="plan-error" role="alert"></p>
+            <div class="controls plan-actions"><button type="submit">Calcular proyección</button><button type="button" id="guardar-nueva" class="secondary">Guardar como nueva</button><button type="button" id="guardar" class="secondary" hidden>Actualizar guardada</button></div>
+          </form>
+        </section>
+      </div>
+      <p class="status" id="estado" role="status"></p>
+      <section id="resultados" aria-labelledby="resultados-titulo">
+        <h2 id="resultados-titulo">Resultados de la proyección</h2>
+        <div id="analisis"></div>
+      </section>
+      <details class="panel methodology"><summary>Cómo se calculan los clientes y la caja</summary>
+        <ul>
+          <li>Activos del mes = activos del mes anterior × (1 − pérdida mensual) + visitas nuevas × activación. Clientes de pago = activos × conversión a pago. Los volúmenes se muestran redondeados.</li>
+          <li>Ingresos = clientes de pago × precio. Los costos operativos incluyen servicio para todos los activos, captación y el registro mensual de costos fijos.</li>
+          <li>El umbral de activos divide la suma de costos fijos, captación y utilidad objetivo entre la contribución por activo (precio × conversión − costo por activo). El umbral de clientes de pago aplica la tasa de conversión a ese volumen. Ambos umbrales se redondean hacia arriba por separado.</li>
+          <li>Caja acumulada = utilidad operativa acumulada menos inversión inicial. Capital mínimo es el dinero necesario para cubrir el punto más bajo de la caja, incluida la inversión inicial. El modelo supone cobros y pagos en el mes y excluye impuestos y financiamiento.</li>
+          <li>Monte Carlo utiliza 10.000 combinaciones. Cada métrica usa una distribución triangular entre los dos extremos, con la base como valor más probable. Los valores muestreados se mantienen durante toda la proyección. Los costos fijos registrados se aplican igual en los tres escenarios.</li>
+        </ul>
+      </details>
+    </main>
+    <footer class="shell">Datos de ejemplo y proyecciones guardados en este navegador.</footer>
+  </body>
+</html>

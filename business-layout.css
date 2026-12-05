@@ -1,0 +1,32 @@
+.business-hero { display: grid; gap: 1.3rem; background: var(--green); color: var(--paper); border-radius: var(--radius); padding: clamp(1rem, 3vw, 2rem); }
+.business-hero .eyebrow, .business-kpis span { color: #d9e6cc; }
+.business-big { color: var(--lime); font-size: clamp(1.8rem, 5.3vw, 3.8rem); font-weight: 900; letter-spacing: -.06em; overflow-wrap: anywhere; }
+.business-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr)); gap: .5rem; align-self: center; }
+.business-kpis div { display: grid; align-content: start; gap: .2rem; background: #e9f4d212; border-radius: 11px; padding: .75rem; }
+.business-kpis strong { overflow-wrap: anywhere; }
+.business-kpis span, .business-section-heading p { font-size: .86rem; }
+.business-distribution, .business-inputs, .model-notes { margin-top: 1rem; }
+.business-section-heading p { color: var(--muted); margin: .38rem 0 .8rem; }
+.histogram { display: flex; gap: 3px; align-items: end; height: clamp(90px, 16vw, 150px); border-bottom: 1px solid var(--line); padding-inline: .15rem; }
+.histogram span { display: block; background: #417850; flex: 1; height: var(--frequency); border-radius: 3px 3px 0 0; }
+.histogram .histogram-loss { background: #ca773c; }
+.percentiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .35rem; margin-top: .7rem; }
+.percentiles dt { color: var(--muted); font-size: .78rem; }
+.percentiles dd { font-weight: bold; font-size: clamp(.76rem, 2vw, 1.04rem); overflow-wrap: anywhere; }
+.table-scroll { overflow-x: auto; max-width: 100%; }
+.finance-table { border-collapse: collapse; width: 100%; font-size: .86rem; min-width: 520px; }
+.finance-table th, .finance-table td { padding: .55rem .45rem; text-align: left; border-bottom: 1px solid var(--line); }
+.finance-table thead { background: #eef0e4; }
+.finance-table th:first-child { width: 36%; }
+.finance-table input { min-width: 83px; font-variant-numeric: tabular-nums; }
+.business-inputs .card-actions, .monthly-results { margin-top: .9rem; }
+.monthly-results .table-scroll { margin-top: .65rem; }
+.negative { color: #9b351e; }
+.positive { color: #23603f; }
+.impact-list li { display: flex; justify-content: space-between; align-items: start; gap: .5rem; padding: .65rem 0; font-size: .88rem; }
+.impact-list li > strong { min-width: max-content; }
+.impact-list p { color: var(--muted); }
+.model-notes summary, .monthly-results summary { font-weight: bold; }
+.model-notes ul { padding: .6rem 0 0 1.2rem; }
+.model-notes li { margin-top: .5rem; }
+
